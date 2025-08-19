@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cultura de Paz — Proyecto Escolar</title>
+  <meta name="description" content="Página educativa sobre Cultura de Paz: definición, valores, estrategias, actividades y recursos para el aula." />
+  <style>
+    :root{
+      --bg:#0f172a;          /* slate-900 */
+      --card:#111827cc;      /* gray-900 w/alpha */
+      --muted:#94a3b8;       /* slate-400 */
+      --ring:#38bdf8;        /* sky-400 */
+      --accent:#22d3ee;      /* cyan-400 */
+      --accent2:#a78bfa;     /* violet-400 */
+      --success:#34d399;     /* emerald-400 */
+      --warning:#fbbf24;     /* amber-400 */
+      --danger:#f87171;      /* red-400 */
+      --text:#e5e7eb;        /* gray-200 */
+      --title:#f8fafc;       /* gray-50 */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 20px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background: radial-gradient(1200px 600px at 10% 0%, #0b1229 0%, var(--bg) 40%), radial-gradient(800px 400px at 100% 10%, #0a1b36 0%, var(--bg) 50%), var(--bg); color:var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji"; line-height:1.6}
+    a{color:var(--accent)}
+    header{
+      position:sticky; top:0; backdrop-filter: blur(10px);
+      background:linear-gradient(180deg, rgba(15,23,42,.85), rgba(15,23,42,.65));
+      border-bottom:1px solid rgba(255,255,255,.06);
+      z-index:50;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+    nav{display:flex;gap:16px; align-items:center; padding:14px 0; flex-wrap:wrap}
+    nav .brand{display:flex; gap:10px; align-items:center; font-weight:800; letter-spacing:.3px}
+    .brand .logo{width:34px;height:34px; display:grid; place-items:center; border-radius:12px; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: var(--shadow)}
+    .pill{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.08);color:var(--text);text-decoration:none}
+    .pill:hover{border-color:rgba(255,255,255,.18)}
+    .spacer{flex:1}
+    .btn{
+      display:inline-block; padding:12px 18px; border-radius:14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#0b1020; font-weight:700; text-decoration:none; box-shadow: var(--shadow);
+    }
+    .btn:hover{filter:brightness(1.04)}
+    .hero{padding:64px 0 32px; text-align:center}
+    .hero h1{font-size: clamp(28px, 4vw, 44px); line-height:1.1; margin:10px 0; color:var(--title)}
+    .hero p{color:var(--muted); max-width:800px; margin:0 auto}
+    .grid{display:grid; gap:18px}
+    @media (min-width: 860px){ .grid.cols-3{grid-template-columns: repeat(3, 1fr)} .grid.cols-2{grid-template-columns: repeat(2, 1fr)} }
+    section{padding:30px 0}
+    .card{
+      background: linear-gradient(180deg, rgba(17,24,39,.8), rgba(17,24,39,.7));
+      border:1px solid rgba(255,255,255,.06); border-radius: var(--radius); padding:18px; box-shadow: var(--shadow);
+    }
+    .card h3{margin:6px 0 8px; color:var(--title)}
+    .kpi{display:flex;align-items:center;gap:12px}
+    .kpi .dot{width:12px;height:12px;border-radius:999px;background:var(--success); box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+    .tag{display:inline-block;padding:6px 10px;border:1px solid rgba(255,255,255,.08); border-radius:999px; margin:4px 6px 0 0; font-size:14px; color:var(--muted)}
+    .list{margin:0;padding-left:18px}
+    .list li{margin:6px 0}
+    .timeline{position:relative;padding-left:22px}
+    .timeline::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(var(--accent), var(--accent2))}
+    .tl-item{position:relative;margin:14px 0}
+    .tl-item::before{content:"";position:absolute;left:-5px;top:4px;width:14px;height:14px;border-radius:50%;background:linear-gradient(var(--accent), var(--accent2)); box-shadow:0 0 0 4px rgba(34,211,238,.18)}
+    .quote{font-style:italic;color:var(--muted);border-left:3px solid var(--accent); padding-left:10px}
+    .footer{padding:36px 0;color:var(--muted); border-top:1px solid rgba(255,255,255,.08); margin-top:30px}
+    .id-box{display:grid; gap:8px; background:linear-gradient(180deg, rgba(34,211,238,.08), rgba(167,139,250,.08)); border:1px dashed rgba(255,255,255,.18); padding:14px; border-radius:16px}
+    .chips{display:flex; gap:8px; flex-wrap:wrap}
+    .faq summary{cursor:pointer; font-weight:700}
+    .kbd{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; border:1px solid rgba(255,255,255,.15); border-bottom-width:2px; padding:.1rem .4rem; border-radius:6px; background: rgba(255,255,255,.06)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="brand"><div class="logo">☮</div> Cultura de Paz</div>
+        <a class="pill" href="#definicion">¿Qué es?</a>
+        <a class="pill" href="#valores">Valores</a>
+        <a class="pill" href="#estrategias">Estrategias</a>
+        <a class="pill" href="#actividades">Actividades</a>
+        <a class="pill" href="#recursos">Recursos</a>
+        <div class="spacer"></div>
+        <a class="btn" href="#descargar">Descargar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="chips">
+        <span class="tag">Proyecto escolar</span>
+        <span class="tag">Educación para la ciudadanía</span>
+        <span class="tag">Derechos Humanos</span>
+      </div>
+      <h1>Cultura de Paz: aprender a convivir con alegría y respeto</h1>
+      <p>Una <strong>cultura de paz</strong> promueve relaciones basadas en la <strong>no violencia</strong>, el <strong>diálogo</strong>, la <strong>igualdad</strong> y la <strong>cooperación</strong>. Este sitio reúne conceptos clave, valores, estrategias y actividades prácticas para el aula y la comunidad educativa.</p>
+    </section>
+
+    <section id="ficha" aria-label="Datos del estudiante">
+      <div class="id-box">
+        <div><strong>Nombre:</strong> Mateo Senen Bravo Ayala</div>
+        <div><strong>Curso:</strong> Segundo Informática “B”</div>
+        <div><strong>Año lectivo:</strong> 2025–2026</div>
+        <div class="quote">“El valor de la <strong>alegría</strong> y la <strong>paz</strong> guía nuestras acciones y palabras.”</div>
+      </div>
+    </section>
+
+    <section id="definicion">
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>¿Qué es la cultura de paz?</h3>
+          <p>Es el conjunto de <strong>valores, actitudes y comportamientos</strong> que rechazan la violencia y previenen los conflictos abordando sus causas a través del <strong>diálogo</strong> y la <strong>negociación</strong> entre personas y grupos. Impulsa la <em>equidad</em>, la <em>inclusión</em> y el <em>respeto a los derechos humanos</em>.</p>
+          <ul class="list">
+            <li>Gestiona los conflictos de manera <strong>pacífica</strong>.</li>
+            <li>Fortalece la <strong>convivencia</strong> y la <strong>participación</strong> democrática.</li>
+            <li>Promueve la <strong>empatía</strong> y la corresponsabilidad.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>¿Por qué es importante en la escuela?</h3>
+          <p>El aula es un espacio ideal para practicar el respeto y el diálogo. Cuando se construye cultura de paz, <strong>mejora el clima escolar</strong>, disminuye el <strong>acoso</strong>, y aumentan la <strong>motivación</strong> y los aprendizajes.</p>
+          <div class="kpi"><span class="dot"></span> Clave: transformar el conflicto en oportunidad de aprendizaje.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="valores">
+      <h2 style="margin:10px 0;color:var(--title)">Valores fundamentales</h2>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>1) Alegría</h3>
+          <p>La alegría fortalece la <strong>resiliencia</strong> y crea un ambiente en el que las personas se sienten seguras para participar. Actividades lúdicas y celebraciones inclusivas fomentan vínculos positivos.</p>
+        </div>
+        <div class="card">
+          <h3>2) Paz</h3>
+          <p>No es solo ausencia de violencia, sino presencia de <strong>justicia</strong>, <strong>diálogo</strong> y <strong>bienestar</strong>. Implica tomar decisiones que cuiden a los demás y al entorno.</p>
+        </div>
+        <div class="card">
+          <h3>3) Respeto</h3>
+          <p>Reconocer la dignidad del otro, sin discriminación. Escuchar activamente y usar un lenguaje no violento.</p>
+        </div>
+        <div class="card">
+          <h3>4) Empatía</h3>
+          <p>Comprender emociones y perspectivas ajenas para llegar a acuerdos justos.</p>
+        </div>
+        <div class="card">
+          <h3>5) Equidad</h3>
+          <p>Dar a cada quien lo que necesita para participar en igualdad de condiciones.</p>
+        </div>
+        <div class="card">
+          <h3>6) Cooperación</h3>
+          <p>Trabajar en equipo, compartir responsabilidades y celebrar logros comunes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="estrategias">
+      <h2 style="margin:10px 0;color:var(--title)">Estrategias prácticas para el aula</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Convivencia y comunicación</h3>
+          <ul class="list">
+            <li><strong>Acuerdos de aula</strong> co‑creados (lenguaje respetuoso, escucha activa, turnos de palabra).</li>
+            <li><strong>Mediación escolar</strong> y <strong>círculos de diálogo</strong> para resolver conflictos.</li>
+            <li><strong>Educación emocional</strong>: identificar, nombrar y regular emociones.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Participación y ciudadanía</h3>
+          <ul class="list">
+            <li><strong>Proyectos colaborativos</strong> de servicio comunitario.</li>
+            <li><strong>Democracia escolar</strong>: delegados, asambleas y comités.</li>
+            <li><strong>Uso responsable de tecnologías</strong> para prevenir ciberacoso.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Enfoque de derechos</h3>
+          <ul class="list">
+            <li>Promover el conocimiento de la <strong>DUDH</strong> (Declaración Universal de los DD. HH.).</li>
+            <li>Garantizar <strong>no discriminación</strong> y <strong>accesibilidad</strong>.</li>
+            <li>Integrar la <strong>resolución pacífica</strong> de conflictos en todas las asignaturas.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Ambiente seguro</h3>
+          <ul class="list">
+            <li>Protocolos ante <strong>acoso</strong> y violencia.</li>
+            <li>Espacios de <strong>bienestar</strong> (pausas activas, arte, deporte).</li>
+            <li>Trabajo con familias y comunidad educativa.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="actividades">
+      <h2 style="margin:10px 0;color:var(--title)">Actividades sugeridas</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <h3>Mapa de empatía (Equipo)</h3>
+          <p>Diseñen un mapa de empatía para comprender a un compañero/a. Preguntas: ¿Qué siente? ¿Qué necesita? ¿Cómo apoyarle?</p>
+        </div>
+        <div class="tl-item">
+          <h3>Círculo de palabra (Aula)</h3>
+          <p>Una vez por semana, conversen sobre un tema de convivencia. Regla de oro: hablar desde el “yo”, escuchar sin interrumpir.</p>
+        </div>
+        <div class="tl-item">
+          <h3>Pacto de aula (Todos)</h3>
+          <p>Redacten acuerdos visibles y medibles. Revisen mensualmente.</p>
+        </div>
+        <div class="tl-item">
+          <h3>Campaña “Alegría que suma”</h3>
+          <p>Carteles y micro‑acciones de amabilidad: saludar, agradecer, ayudar, invitar a jugar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="recursos">
+      <h2 style="margin:10px 0;color:var(--title)">Recursos y referencias</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Guías útiles</h3>
+          <ul class="list">
+            <li>Declaración Universal de los Derechos Humanos (ONU).</li>
+            <li>Programa de Cultura de Paz y No Violencia (UNESCO/UNICEF).</li>
+            <li>Protocolos de convivencia escolar (Ministerio de Educación).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Plantillas descargables</h3>
+          <ul class="list">
+            <li>Formato de <em>Acuerdos de Aula</em>.</li>
+            <li>Guion para <em>Círculo de Diálogo</em>.</li>
+            <li>Rúbrica de <em>Resolución Pacífica de Conflictos</em>.</li>
+          </ul>
+          <p class="quote">TIP: imprime y pega los acuerdos cerca del pizarrón.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 style="margin:10px 0;color:var(--title)">Preguntas frecuentes</h2>
+      <details class="card faq">
+        <summary>¿Cómo abordar un conflicto sin pelear?</summary>
+        <p>Usa el método <strong>PAUSA</strong>: <em>Parar</em>, <em>Analizar</em>, <em>Ubicar emociones</em>, <em>Solicitar diálogo</em>, <em>Acuerdos</em>. Registrar por escrito lo acordado.</p>
+      </details>
+      <details class="card faq">
+        <summary>¿Cómo integro la alegría en clase?</summary>
+        <p>Comienza con una dinámica corta, reconoce logros, rota roles y celebra esfuerzos; la alegría sostiene la motivación y reduce tensiones.</p>
+      </details>
+    </section>
+
+    <section id="descargar">
+      <div class="card">
+        <h3>Descargar y compartir</h3>
+        <p>Puedes descargar este sitio como archivo <strong>HTML</strong> y subirlo a <span class="kbd">https://pages.github.com</span> o <span class="kbd">https://app.netlify.com</span> para obtener un enlace público.</p>
+        <ul class="list">
+          <li><strong>GitHub Pages:</strong> crea un repositorio y sube el archivo <code>index.html</code>.</li>
+          <li><strong>Netlify:</strong> arrastra y suelta el archivo para desplegarlo.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="footer">
+      <p>&copy; 2025 — Proyecto educativo: Cultura de Paz. Hecho por Mateo Senen Bravo Ayala.</p>
+    </section>
+  </main>
+</body>
+</html>
